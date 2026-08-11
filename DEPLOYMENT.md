@@ -10,17 +10,17 @@
 
 | Mục | Nội dung |
 |-----|----------|
-| Họ và tên | (điền họ tên) |
-| Mã học viên | (điền mã học viên) |
-| Repo | (điền link repo K4-DAY12-...) |
+| Họ và tên | Trần Kiều Hạnh |
+| Mã học viên | 2A202601760 |
+| Repo | https://github.com/khanhvinai/K4-Day12-2A202601760-TranKieuHanh |
 
 ## Service
 
 | Mục | Nội dung |
 |-----|----------|
-| Public URL | https://TODO-thay-bang-url-that.up.railway.app |
-| Platform | Railway / Render / Cloud Run — (điền platform bạn dùng) |
-| Ngày deploy | (điền ngày) |
+| Public URL | https://k4-day12-2a202601760-trankieuhanh-production.up.railway.app |
+| Platform | Railway |
+| Ngày deploy | 2026-08-10 |
 
 ## Biến Môi Trường Đã Set Trên Cloud
 
@@ -30,7 +30,7 @@ Ghi tên biến và **nguồn giá trị**, không ghi giá trị:
 |------|--------|---------|
 | `PORT` | ✅ | platform tự gán |
 | `API_TOKEN` | ✅ | đặt trong dashboard, không nằm trong repo |
-| `REDIS_URL` | ✅ | (điền: Redis add-on của platform / Upstash / ...) |
+| `REDIS_URL` | ✅ | redis://default:GrlpTmRkuhHaNmSYSYzYAhPdZTjLRmPU@redis.railway.internal:6379 |
 | `BUCKET_CAPACITY` | ✅ | 10 |
 | `REFILL_PER_MINUTE` | ✅ | 10 |
 | `DAILY_BUDGET_USD` | ✅ | 1.0 |
@@ -74,7 +74,66 @@ done; echo
 Dán output của các lệnh trên vào đây:
 
 ```
-(điền output)
+(.venv) D:\1. VinAI\K4-Day12-2A202601760-TranKieuHanh>curl -i %URL%/healthz
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Tue, 11 Aug 2026 00:15:23 GMT
+Server: railway-hikari
+x-railway-request-id: SYFdoF1hS7qQjm0h9I3ezw
+Content-Length: 64
+x-hikari-trace: sin1.d1nj
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"status":"ok","service":"day12-chat-service","version":"1.0.0"}
+
+
+(.venv) D:\1. VinAI\K4-Day12-2A202601760-TranKieuHanh>curl -i %URL%/readyz
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Tue, 11 Aug 2026 00:11:17 GMT
+Server: railway-hikari
+x-railway-request-id: SmSqXp82SKmucNtapHNmDw
+Content-Length: 31
+x-hikari-trace: sin1.nzn2
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"status":"ready","redis":true}
+
+
+(.venv) D:\1. VinAI\K4-Day12-2A202601760-TranKieuHanh>curl -i -X POST %URL%/chat -H "Content-Type: application/json" -d "{\"message\":\"Hello\"}"
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Date: Tue, 11 Aug 2026 00:18:43 GMT
+Server: railway-hikari
+www-authenticate: Bearer
+x-railway-request-id: xahKT94SS1elpncinpoFkQ
+Content-Length: 44
+x-hikari-trace: sin1.tr00
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"detail":"invalid or missing bearer token"}
+
+
+(.venv) D:\1. VinAI\K4-Day12-2A202601760-TranKieuHanh>curl -i -X POST %URL%/chat -H "Content-Type: application/json" -H "Authorization: Bearer %API_TOKEN%" -H "X-Client-Id: sv-test" -d "{\"message\":\"Deploy là gì?\"}"
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Tue, 11 Aug 2026 00:19:58 GMT
+Server: railway-hikari
+x-railway-request-id: J2JVt1hfQi-OrdLB9o6EoQ
+Content-Length: 288
+x-hikari-trace: sin1.d1nj
+x-railway-edge: sin1
+vary: accept-encoding
+Connection: keep-alive
+
+{"reply":"Câu hỏi hay. Deploy là gì thường được giải quyết bằng cách chuẩn hóa môi trường chạy: cùng một image chạy giống nhau ở laptop và trên cloud.","client_id":"sv-test","turns_before":0,"usd_cost":2.145e-05,"usage":{"prompt":3,"completion":35}}
+
+
+(.venv) D:\1. VinAI\K4-Day12-2A202601760-TranKieuHanh>for /L %i in (1,1,15) do @curl -s -o NUL -w "%{http_code} " -X POST %URL%/chat -H "Content-Type: application/json" -H "Authorization: Bearer %API_TOKEN%" -H "X-Client-Id: sv-rate-test" -d "{\"message\":\"test\"}"
+200 200 200 200 200 200 200 200 200 200 200 200 429 200 429
 ```
 
 ## Ảnh Chụp Màn Hình
